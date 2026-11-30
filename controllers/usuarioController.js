@@ -1,5 +1,22 @@
 const usuarioService = require('../services/usuarioService');
 
+const iniciarSesion = async (req, res) => {
+    try {
+        const usuario = await usuarioService.iniciarSesion(req.body);
+        res.status(200).json({
+            success: true,
+            data: usuario,
+            message: 'Inicio de sesion exitoso'
+        });
+    } catch (error) {
+        res.status(401).json({
+            success: false,
+            message: error.message,
+            error: error.message
+        });
+    }
+};
+
 const obtenerUsuarios = async (req, res) => {
     try {
         const usuarios = await usuarioService.obtenerUsuarios();
@@ -110,6 +127,7 @@ const eliminarUsuario = async (req, res) => {
 };
 
 module.exports = {
+    iniciarSesion,
     obtenerUsuarios,
     obtenerUsuarioPorCorreo,
     crearUsuario,

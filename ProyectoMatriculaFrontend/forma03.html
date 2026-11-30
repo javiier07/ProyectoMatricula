@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Forma 03 - Clases Matriculadas</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-body-tertiary">
+    <header class="bg-primary bg-gradient text-white shadow-sm d-print-none">
+      <nav class="container py-3 d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <a href="panel.html" class="text-white text-decoration-none fw-bold fs-5 d-flex align-items-center gap-2">
+          <i class="bi bi-mortarboard-fill"></i>
+          <span>Portal Estudiantil</span>
+        </a>
+        <ul class="nav nav-pills flex-wrap gap-1">
+          <li class="nav-item">
+            <a class="nav-link text-white" href="panel.html">Inicio</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white" href="oferta.html">Oferta académica</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white" href="matricular.html">Matricular clases</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active bg-white text-primary fw-semibold" href="forma03.html">Forma 03</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white" href="historial.html">Historial académico</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white-50" href="index.html">
+              <i class="bi bi-box-arrow-right me-1"></i>Salir
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="container py-4 py-md-5">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4 d-print-none">
+        <div>
+          <h1 class="h3 fw-bold mb-1">Forma 03 — Clases Matriculadas</h1>
+          <p class="text-body-secondary mb-0" id="datosForma03"></p>
+        </div>
+        <button type="button" class="btn btn-outline-primary" onclick="window.print()">
+          <i class="bi bi-printer me-1"></i>Imprimir Forma 03
+        </button>
+      </div>
+
+      <section class="card border-0 shadow-sm rounded-4 overflow-hidden">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0" id="tablaForma03">
+            <thead class="table-light">
+              <tr>
+                <th scope="col" class="ps-4">Código</th>
+                <th scope="col">Asignatura</th>
+                <th scope="col">Sección</th>
+                <th scope="col">Horario</th>
+                <th scope="col">Aula</th>
+                <th scope="col">UV / Créditos</th>
+                <th scope="col">Estado</th>
+                <th scope="col" class="text-end pe-4 d-print-none">Acción</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+            <tfoot class="table-light">
+              <tr>
+                <th colspan="5" class="ps-4 text-end">Total créditos matriculados:</th>
+                <th id="totalCreditosForma03">0</th>
+                <th colspan="2"></th>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

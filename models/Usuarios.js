@@ -28,7 +28,8 @@ const usuarioSchema = new mongoose.Schema(
     },
     contraseñaHash: {
       type: String,
-      required: true
+      required: true,
+      select: true
     },
     carreraCodigo: {
       type: String,
