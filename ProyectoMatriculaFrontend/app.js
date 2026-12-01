@@ -378,3 +378,141 @@ function resetFormAsignatura() {
     document.getElementById('asigCarreraCodigo').value = ''
     document.getElementById('asigEstado').value = 'activo'
 }
+
+async function obtenerCarreras() {
+    const URL = 'http://localhost:3000/api/carreras/'
+    const contenedor = document.getElementById('tablaCarrerasBody')
+    contenedor.innerHTML = ''
+
+    try {
+        const response = await fetch(URL, {
+            method: 'GET'
+        })
+
+        const data = await response.json()
+        const carreras = data.data
+        console.log(data)
+
+        for (let carrera of carreras) {
+            const fila = `<tr>
+                <td>${carrera.codigo}</td>
+                <td>${carrera.nombre}</td>
+                <td>${carrera.maximoCreditos}</td>
+                <td>${carrera.estado}</td>
+                <td>
+                    <button
+                        type="button"
+                        class="btn btn-outline-primary btn-sm"
+                        onclick="editarCarrera('${carrera.codigo}', ${1})">
+                        Editar
+                    </button>
+                    <button
+                        type="button"
+                        class="btn btn-outline-danger btn-sm"
+                        onclick="eliminarCarrera('${carrera.codigo}')">
+                        Eliminar
+                    </button>
+                </td>
+            </tr>`
+            contenedor.innerHTML += fila
+        }
+    } catch (error) {
+        console.error(error)
+    }
+}
+
+function resetFormCarrera() {
+    document.getElementById('crearCarreraCodigo').value = ''
+    document.getElementById('carreraNombre').value = ''
+    document.getElementById('carreraMaximoCreditos').value = ''
+    document.getElementById('carreraDescripcion').value = ''
+    document.getElementById('carreraEstado').value = 'activo'
+}
+
+let isEditCarrera = null
+let idGlobalCarrera = null
+
+async function crearCarrera() {
+    const URL = `http://localhost:3000/api/carreras/${isEditCarrera === true ? idGlobalCarrera : ''}`
+    const codigo = document.getElementById('crearCarreraCodigo').value
+    const nombre = document.getElementById('carreraNombre').value
+    const creditos = document.getElementById('carreraMaximoCreditos').value
+    const descripcion = document.getElementById('carreraDescripcion').value
+    const estado = document.getElementById('carreraEstado').value
+
+    const body = {
+        "nombre": nombre,
+        "codigo": codigo,
+        "descripcion": descripcion,
+        "maximoCreditos": creditos,
+        "estado": estado
+    }
+
+    console.log(body)
+
+    try {
+        const response = await fetch(URL, {
+            method: isEditCarrera === true ? 'PUT' : 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(body)
+        })
+
+        const data = await response.json()
+        console.log(data)
+
+        if (data.success === true) {
+            obtenerCarreras()
+            resetFormCarrera()
+        } else {
+            alert(data.message)
+        }
+    } catch (error) {
+        console.error(error)
+    }
+}
+
+async function eliminarCarrera(codigo) {
+    const URL = `http://localhost:3000/api/carreras/${codigo}`
+    try {
+        const response = await fetch(URL, {
+            method: 'DELETE'
+        })
+        const data = await response.json()
+        console.log(data)
+        if (data.success === true) {
+            obtenerCarreras()
+        }
+    } catch (error) {
+        console.error(error)
+    }
+}
+
+async function editarCarrera(codigo, flag) {
+    const URL = `http://localhost:3000/api/carreras/${codigo}`
+    idGlobalCarrera = codigo
+    if (flag === 1) {
+        isEditCarrera = true
+    } else {
+        isEditCarrera = false
+    }
+
+    try {
+        const response = await fetch(URL, {
+            method: 'GET'
+        })
+
+        const data = await response.json()
+        const carrera = data.data
+
+        if (data.success === true) {
+            document.getElementById('crearCarreraCodigo').value = carrera.codigo
+            document.getElementById('carreraNombre').value = carrera.nombre
+            document.getElementById('carreraMaximoCreditos').value = carrera.maximoCreditos
+            document.getElementById('carreraDescripcion').value = carrera.descripcion || ''
+        }
+    } catch (error) {
+        console.error(error)
+    }
+}
