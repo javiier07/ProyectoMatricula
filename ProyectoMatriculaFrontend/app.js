@@ -77,6 +77,8 @@ async function obtenerUsuarios() {
 
         const data = await response.json()
         const usuarios = data.data
+        document.getElementById('totalUsuarios').textContent = usuarios.length
+        document.getElementById('totalAlumnos').textContent = usuarios.filter(u => u.rol === 'alumno').length
         console.log(data)
 
         for (let usuario of usuarios) {
@@ -232,6 +234,8 @@ async function obtenerAsignaturas() {
 
         const data = await response.json()
         const asignaturas = data.data
+        document.getElementById('totalAsignaturas').textContent = asignaturas.length
+        document.getElementById('totalAsignaturasActivas').textContent = asignaturas.filter(a => a.estado === 'activo').length
         console.log(data)
 
         for (let asignatura of asignaturas) {
@@ -377,4 +381,22 @@ function resetFormAsignatura() {
     document.getElementById('asigPrerrequisitos').value = ''
     document.getElementById('asigCarreraCodigo').value = ''
     document.getElementById('asigEstado').value = 'activo'
+}
+
+function verGeneral() {
+    document.getElementById('panelGeneral').style.display = 'flex'
+    document.getElementById('apartadoUsuarios').style.display = 'none'
+    document.getElementById('apartadoAsignaturas').style.display = 'none'
+}
+
+function verUsuarios() {
+    document.getElementById('panelGeneral').style.display = 'none'
+    document.getElementById('apartadoUsuarios').style.display = 'block'
+    document.getElementById('apartadoAsignaturas').style.display = 'none'
+}
+
+function verAsignaturas() {
+    document.getElementById('panelGeneral').style.display = 'none'
+    document.getElementById('apartadoUsuarios').style.display = 'none'
+    document.getElementById('apartadoAsignaturas').style.display = 'block'
 }
