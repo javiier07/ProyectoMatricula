@@ -1,9 +1,25 @@
 const Seccion = require('../models/Secciones');
 const Asignatura = require('../models/Asignaturas');
 const Periodo = require('../models/Periodos');
+const Usuario = require('../models/Usuarios');
 
 const normalizarCodigo = (valor) => String(valor || '').trim().toUpperCase();
 const normalizarTexto = (valor) => String(valor || '').trim();
+
+const validarDocenteExiste = async (nombreDocente) => {
+    const limpio = normalizarTexto(nombreDocente);
+    if (!limpio) return;
+
+    const docentes = await Usuario.find({ rol: 'docente' });
+    const existe = docentes.some((d) => {
+        const nombreCompleto = `${d.nombres || ''} ${d.apellidos || ''}`.trim().toLowerCase();
+        return nombreCompleto === limpio.toLowerCase();
+    });
+
+    if (!existe) {
+        throw new Error(`El docente "${limpio}" no existe`);
+    }
+};
 
 const obtenerSecciones = async () => {
     const secciones = await Seccion.find();
@@ -24,7 +40,8 @@ const crearSeccion = async (datosSeccion) => {
         ...datosSeccion,
         asignaturaCodigo: datosSeccion.asignaturaCodigo ? normalizarCodigo(datosSeccion.asignaturaCodigo) : datosSeccion.asignaturaCodigo,
         periodoNombre: datosSeccion.periodoNombre ? normalizarTexto(datosSeccion.periodoNombre) : datosSeccion.periodoNombre,
-        codigoSeccion: datosSeccion.codigoSeccion ? normalizarCodigo(datosSeccion.codigoSeccion) : datosSeccion.codigoSeccion
+        codigoSeccion: datosSeccion.codigoSeccion ? normalizarCodigo(datosSeccion.codigoSeccion) : datosSeccion.codigoSeccion,
+        nombreDocente: datosSeccion.nombreDocente ? normalizarTexto(datosSeccion.nombreDocente) : datosSeccion.nombreDocente
     };
 
     if (datos.asignaturaCodigo) {
@@ -39,6 +56,10 @@ const crearSeccion = async (datosSeccion) => {
         if (!periodoExiste) {
             throw new Error(`El período "${datos.periodoNombre}" no existe`);
         }
+    }
+
+    if (datos.nombreDocente) {
+        await validarDocenteExiste(datos.nombreDocente);
     }
 
     if (datos.cupo !== undefined && datos.cantidadMatriculados !== undefined && datos.cantidadMatriculados > datos.cupo) {
@@ -82,7 +103,8 @@ const actualizarSeccion = async ({ periodoNombre, asignaturaCodigo, codigoSeccio
         ...datosSeccion,
         ...(datosSeccion.asignaturaCodigo !== undefined && { asignaturaCodigo: normalizarCodigo(datosSeccion.asignaturaCodigo) }),
         ...(datosSeccion.periodoNombre !== undefined && { periodoNombre: normalizarTexto(datosSeccion.periodoNombre) }),
-        ...(datosSeccion.codigoSeccion !== undefined && { codigoSeccion: normalizarCodigo(datosSeccion.codigoSeccion) })
+        ...(datosSeccion.codigoSeccion !== undefined && { codigoSeccion: normalizarCodigo(datosSeccion.codigoSeccion) }),
+        ...(datosSeccion.nombreDocente !== undefined && { nombreDocente: normalizarTexto(datosSeccion.nombreDocente) })
     };
 
     if (datos.asignaturaCodigo) {
@@ -97,6 +119,10 @@ const actualizarSeccion = async ({ periodoNombre, asignaturaCodigo, codigoSeccio
         if (!periodoExiste) {
             throw new Error(`El período "${datos.periodoNombre}" no existe`);
         }
+    }
+
+    if (datos.nombreDocente) {
+        await validarDocenteExiste(datos.nombreDocente);
     }
 
     const cupoFinal = datos.cupo ?? seccionActual.cupo;

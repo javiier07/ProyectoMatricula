@@ -5,6 +5,23 @@ function guardarSesion(usuario) {
     localStorage.setItem('alumnoActivo', JSON.stringify(usuario))
 }
 
+function validarSesionAlumno() {
+    const sesion = obtenerSesion()
+
+    if (!sesion) {
+        window.location.href = 'index.html'
+        return null
+    }
+
+    if (sesion.rol !== 'alumno') {
+        alert('Acceso exclusivo para alumnos')
+        cerrarSesion()
+        return null
+    }
+
+    return sesion
+}
+
 function obtenerSesion() {
     try {
         return JSON.parse(localStorage.getItem('alumnoActivo')) || null
@@ -383,34 +400,6 @@ function resetFormAsignatura() {
     document.getElementById('asigEstado').value = 'activo'
 }
 
-function verGeneral() {
-    document.getElementById('panelGeneral').style.display = 'flex'
-    document.getElementById('apartadoUsuarios').style.display = 'none'
-    document.getElementById('apartadoAsignaturas').style.display = 'none'
-    document.getElementById('apartadoCarreras').style.display = 'none'
-}
-
-function verUsuarios() {
-    document.getElementById('panelGeneral').style.display = 'none'
-    document.getElementById('apartadoUsuarios').style.display = 'block'
-    document.getElementById('apartadoAsignaturas').style.display = 'none'
-    document.getElementById('apartadoCarreras').style.display = 'none'
-}
-
-function verAsignaturas() {
-    document.getElementById('panelGeneral').style.display = 'none'
-    document.getElementById('apartadoUsuarios').style.display = 'none'
-    document.getElementById('apartadoAsignaturas').style.display = 'block'
-    document.getElementById('apartadoCarreras').style.display = 'none'
-}
-
-function verCarreras() {
-    document.getElementById('panelGeneral').style.display = 'none'
-    document.getElementById('apartadoUsuarios').style.display = 'none'
-    document.getElementById('apartadoAsignaturas').style.display = 'none'
-    document.getElementById('apartadoCarreras').style.display = 'block'
-}
-
 async function obtenerCarreras() {
     const URL = 'http://localhost:3000/api/carreras/'
     const contenedor = document.getElementById('tablaCarrerasBody')
@@ -551,4 +540,431 @@ async function editarCarrera(codigo, flag) {
     } catch (error) {
         console.error(error)
     }
+}
+
+let isEditPeriodo = null
+let idGlobalPeriodo = null
+
+function formatoFechaInput(fecha) {
+    if (!fecha) return ''
+    return String(fecha).slice(0, 10)
+}
+
+async function obtenerPeriodos() {
+    const URL = 'http://localhost:3000/api/periodos/'
+    const contenedor = document.getElementById('tablaPeriodosBody')
+    contenedor.innerHTML = ''
+
+    try {
+        const response = await fetch(URL, {
+            method: 'GET'
+        })
+
+        const data = await response.json()
+        const periodos = data.data || []
+        console.log(data)
+
+        for (let periodo of periodos) {
+            const identificador = periodo.nombre || periodo._id
+            const fila = `<tr>
+                <td>${periodo.nombre}</td>
+                <td>${formatoFechaInput(periodo.fechaInicio)}</td>
+                <td>${formatoFechaInput(periodo.inicioMatricula)} a ${formatoFechaInput(periodo.finMatricula)}</td>
+                <td>${formatoFechaInput(periodo.fechaLimiteCancelacion)}</td>
+                <td>${periodo.estado}</td>
+                <td>
+                    <button
+                        type="button"
+                        class="btn btn-outline-primary btn-sm"
+                        onclick="editarPeriodo('${identificador}', ${1})">
+                        Editar
+                    </button>
+                    <button
+                        type="button"
+                        class="btn btn-outline-danger btn-sm"
+                        onclick="eliminarPeriodo('${identificador}')">
+                        Eliminar
+                    </button>
+                </td>
+            </tr>`
+            contenedor.innerHTML += fila
+        }
+    } catch (error) {
+        console.error(error)
+    }
+}
+
+function resetFormPeriodo() {
+    isEditPeriodo = false
+    idGlobalPeriodo = null
+
+    document.getElementById('periodoNombre').value = ''
+    document.getElementById('periodoFechaInicio').value = ''
+    document.getElementById('periodoInicioMatricula').value = ''
+    document.getElementById('periodoFinMatricula').value = ''
+    document.getElementById('periodoFechaLimiteCancelacion').value = ''
+    document.getElementById('periodoEstado').value = 'abierto'
+}
+
+async function crearPeriodo() {
+    const URL = `http://localhost:3000/api/periodos/${isEditPeriodo === true ? idGlobalPeriodo : ''}`
+    const nombre = document.getElementById('periodoNombre').value
+    const fechaInicio = document.getElementById('periodoFechaInicio').value
+    const inicioMatricula = document.getElementById('periodoInicioMatricula').value
+    const finMatricula = document.getElementById('periodoFinMatricula').value
+    const fechaLimiteCancelacion = document.getElementById('periodoFechaLimiteCancelacion').value
+    const estado = document.getElementById('periodoEstado').value
+
+    const body = {
+        "nombre": nombre,
+        "fechaInicio": fechaInicio,
+        "inicioMatricula": inicioMatricula,
+        "finMatricula": finMatricula,
+        "fechaLimiteCancelacion": fechaLimiteCancelacion,
+        "estado": estado
+    }
+
+    console.log(body)
+
+    try {
+        const response = await fetch(URL, {
+            method: isEditPeriodo === true ? 'PUT' : 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(body)
+        })
+
+        const data = await response.json()
+        console.log(data)
+
+        if (data.success === true) {
+            obtenerPeriodos()
+            resetFormPeriodo()
+        } else {
+            alert(data.message)
+        }
+    } catch (error) {
+        console.error(error)
+    }
+}
+
+async function editarPeriodo(identificador, flag) {
+    const URL = `http://localhost:3000/api/periodos/${identificador}`
+    idGlobalPeriodo = identificador
+    isEditPeriodo = flag === 1
+
+    try {
+        const response = await fetch(URL, {
+            method: 'GET'
+        })
+
+        const data = await response.json()
+        const periodo = data.data
+
+        if (data.success === true) {
+            document.getElementById('periodoNombre').value = periodo.nombre || ''
+            document.getElementById('periodoFechaInicio').value = formatoFechaInput(periodo.fechaInicio)
+            document.getElementById('periodoInicioMatricula').value = formatoFechaInput(periodo.inicioMatricula)
+            document.getElementById('periodoFinMatricula').value = formatoFechaInput(periodo.finMatricula)
+            document.getElementById('periodoFechaLimiteCancelacion').value = formatoFechaInput(periodo.fechaLimiteCancelacion)
+            document.getElementById('periodoEstado').value = periodo.estado || 'abierto'
+        }
+    } catch (error) {
+        console.error(error)
+    }
+}
+
+async function eliminarPeriodo(identificador) {
+    const URL = `http://localhost:3000/api/periodos/${identificador}`
+    try {
+        const response = await fetch(URL, {
+            method: 'DELETE'
+        })
+        const data = await response.json()
+        console.log(data)
+        if (data.success === true) {
+            obtenerPeriodos()
+        } else {
+            alert(data.message)
+        }
+    } catch (error) {
+        console.error(error)
+    }
+}
+
+let isEditSeccion = null
+let idGlobalSeccion = null
+
+function armarHorario() {
+    const checks = document.querySelectorAll('.sec-dia-check:checked')
+    const dias = Array.from(checks).map(c => c.value)
+    const rangoHora = document.getElementById('secHora').value.trim()
+    const [horaInicio, horaFin] = rangoHora.split('-').map(h => h.trim())
+
+    if (dias.length === 0 || !horaInicio || !horaFin) {
+        return []
+    }
+
+    return dias.map(dia => ({
+        dia,
+        horaInicio,
+        horaFin
+    }))
+}
+
+function formatearHorario(horario) {
+    if (!Array.isArray(horario) || horario.length === 0) {
+        return ''
+    }
+
+    return horario.map(h => `${h.dia} ${h.horaInicio}-${h.horaFin}`).join(', ')
+}
+
+async function obtenerSecciones() {
+    const URL = 'http://localhost:3000/api/secciones/'
+    const contenedor = document.getElementById('tablaSeccionesBody')
+    contenedor.innerHTML = ''
+
+    try {
+        const response = await fetch(URL, {
+            method: 'GET'
+        })
+
+        const data = await response.json()
+        const secciones = data.data || []
+        console.log(data)
+
+        for (let seccion of secciones) {
+            const p = encodeURIComponent(seccion.periodoNombre)
+            const a = encodeURIComponent(seccion.asignaturaCodigo)
+            const c = encodeURIComponent(seccion.codigoSeccion)
+
+            const fila = `<tr>
+                <td>${seccion.asignaturaCodigo}</td>
+                <td>${seccion.periodoNombre}</td>
+                <td>${seccion.codigoSeccion}</td>
+                <td>${seccion.nombreDocente}</td>
+                <td>${formatearHorario(seccion.horario)}</td>
+                <td>${seccion.aula}</td>
+                <td>${seccion.cantidadMatriculados ?? 0}/${seccion.cupo}</td>
+                <td>${seccion.estado}</td>
+                <td>
+                    <button
+                        type="button"
+                        class="btn btn-outline-primary btn-sm"
+                        onclick="editarSeccion('${p}', '${a}', '${c}', ${1})">
+                        Editar
+                    </button>
+                    <button
+                        type="button"
+                        class="btn btn-outline-danger btn-sm"
+                        onclick="eliminarSeccion('${p}', '${a}', '${c}')">
+                        Eliminar
+                    </button>
+                </td>
+            </tr>`
+            contenedor.innerHTML += fila
+        }
+    } catch (error) {
+        console.error(error)
+    }
+}
+
+function resetFormSeccion() {
+    isEditSeccion = false
+    idGlobalSeccion = null
+
+    document.getElementById('secAsignaturaCodigo').value = ''
+    document.getElementById('secPeriodoNombre').value = ''
+    document.getElementById('secCodigoSeccion').value = ''
+    document.getElementById('secNombreDocente').value = ''
+    document.getElementById('secAula').value = ''
+    document.getElementById('secCupo').value = ''
+    document.getElementById('secMatriculados').value = '0'
+    document.getElementById('secEstado').value = 'activo'
+    document.querySelectorAll('.sec-dia-check').forEach(c => {
+        c.checked = false
+    })
+    document.getElementById('secHora').value = ''
+}
+
+async function crearSeccion() {
+    const rutaEditar = idGlobalSeccion
+        ? `${encodeURIComponent(idGlobalSeccion.periodoNombre)}/${encodeURIComponent(idGlobalSeccion.asignaturaCodigo)}/${encodeURIComponent(idGlobalSeccion.codigoSeccion)}`
+        : ''
+    const URL = `http://localhost:3000/api/secciones/${isEditSeccion === true ? rutaEditar : ''}`
+
+    const asignaturaCodigo = document.getElementById('secAsignaturaCodigo').value
+    const periodoNombre = document.getElementById('secPeriodoNombre').value
+    const codigoSeccion = document.getElementById('secCodigoSeccion').value
+    const nombreDocente = document.getElementById('secNombreDocente').value
+    const aula = document.getElementById('secAula').value
+    const cupo = Number(document.getElementById('secCupo').value)
+    const cantidadMatriculados = Number(document.getElementById('secMatriculados').value) || 0
+    const estado = document.getElementById('secEstado').value
+    const horario = armarHorario()
+
+    if (horario.length === 0) {
+        alert('Selecciona al menos un día y escribe la hora (Ej. 08:00-10:00)')
+        return
+    }
+
+    const body = {
+        "asignaturaCodigo": asignaturaCodigo,
+        "periodoNombre": periodoNombre,
+        "codigoSeccion": codigoSeccion,
+        "nombreDocente": nombreDocente,
+        "horario": horario,
+        "aula": aula,
+        "cupo": cupo,
+        "cantidadMatriculados": cantidadMatriculados,
+        "estado": estado
+    }
+
+    console.log(body)
+
+    try {
+        const response = await fetch(URL, {
+            method: isEditSeccion === true ? 'PUT' : 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(body)
+        })
+
+        const data = await response.json()
+        console.log(data)
+
+        if (data.success === true) {
+            obtenerSecciones()
+            resetFormSeccion()
+        } else {
+            alert(data.message)
+        }
+    } catch (error) {
+        console.error(error)
+    }
+}
+
+async function editarSeccion(periodoNombre, asignaturaCodigo, codigoSeccion, flag) {
+    const URL = `http://localhost:3000/api/secciones/${periodoNombre}/${asignaturaCodigo}/${codigoSeccion}`
+    idGlobalSeccion = {
+        periodoNombre: decodeURIComponent(periodoNombre),
+        asignaturaCodigo: decodeURIComponent(asignaturaCodigo),
+        codigoSeccion: decodeURIComponent(codigoSeccion)
+    }
+
+    if (flag === 1) {
+        isEditSeccion = true
+    } else {
+        isEditSeccion = false
+    }
+
+    try {
+        const response = await fetch(URL, {
+            method: 'GET'
+        })
+
+        const data = await response.json()
+        const seccion = data.data
+
+        if (data.success === true && seccion) {
+            document.getElementById('secAsignaturaCodigo').value = seccion.asignaturaCodigo || ''
+            document.getElementById('secPeriodoNombre').value = seccion.periodoNombre || ''
+            document.getElementById('secCodigoSeccion').value = seccion.codigoSeccion || ''
+            document.getElementById('secNombreDocente').value = seccion.nombreDocente || ''
+            document.getElementById('secAula').value = seccion.aula || ''
+            document.getElementById('secCupo').value = seccion.cupo ?? ''
+            document.getElementById('secMatriculados').value = seccion.cantidadMatriculados ?? 0
+            document.getElementById('secEstado').value = seccion.estado || 'activo'
+
+            const horarioArr = Array.isArray(seccion.horario) ? seccion.horario : []
+            document.querySelectorAll('.sec-dia-check').forEach(c => {
+                c.checked = horarioArr.some(h => h.dia === c.value)
+            })
+            document.getElementById('secHora').value = horarioArr.length > 0
+                ? `${horarioArr[0].horaInicio}-${horarioArr[0].horaFin}`
+                : ''
+        } else {
+            alert(data.message || 'No se pudo obtener la sección')
+        }
+    } catch (error) {
+        console.error(error)
+    }
+}
+
+async function eliminarSeccion(periodoNombre, asignaturaCodigo, codigoSeccion) {
+    const URL = `http://localhost:3000/api/secciones/${periodoNombre}/${asignaturaCodigo}/${codigoSeccion}`
+
+    try {
+        const response = await fetch(URL, {
+            method: 'DELETE'
+        })
+
+        const data = await response.json()
+        console.log(data)
+
+        if (data.success === true) {
+            obtenerSecciones()
+        } else {
+            alert(data.message)
+        }
+    } catch (error) {
+        console.error(error)
+    }
+}
+
+function verGeneral() {
+    document.getElementById('panelGeneral').style.display = 'flex'
+    document.getElementById('apartadoUsuarios').style.display = 'none'
+    document.getElementById('apartadoAsignaturas').style.display = 'none'
+    document.getElementById('apartadoCarreras').style.display = 'none'
+    document.getElementById('apartadoPeriodos').style.display = 'none'
+    document.getElementById('apartadoSecciones').style.display = 'none'
+}
+
+function verUsuarios() {
+    document.getElementById('panelGeneral').style.display = 'none'
+    document.getElementById('apartadoUsuarios').style.display = 'block'
+    document.getElementById('apartadoAsignaturas').style.display = 'none'
+    document.getElementById('apartadoCarreras').style.display = 'none'
+    document.getElementById('apartadoPeriodos').style.display = 'none'
+    document.getElementById('apartadoSecciones').style.display = 'none'
+}
+
+function verAsignaturas() {
+    document.getElementById('panelGeneral').style.display = 'none'
+    document.getElementById('apartadoUsuarios').style.display = 'none'
+    document.getElementById('apartadoAsignaturas').style.display = 'block'
+    document.getElementById('apartadoCarreras').style.display = 'none'
+    document.getElementById('apartadoPeriodos').style.display = 'none'
+    document.getElementById('apartadoSecciones').style.display = 'none'
+}
+
+function verCarreras() {
+    document.getElementById('panelGeneral').style.display = 'none'
+    document.getElementById('apartadoUsuarios').style.display = 'none'
+    document.getElementById('apartadoAsignaturas').style.display = 'none'
+    document.getElementById('apartadoCarreras').style.display = 'block'
+    document.getElementById('apartadoPeriodos').style.display = 'none'
+    document.getElementById('apartadoSecciones').style.display = 'none'
+}
+
+function verPeriodos() {
+    document.getElementById('panelGeneral').style.display = 'none'
+    document.getElementById('apartadoUsuarios').style.display = 'none'
+    document.getElementById('apartadoAsignaturas').style.display = 'none'
+    document.getElementById('apartadoCarreras').style.display = 'none'
+    document.getElementById('apartadoPeriodos').style.display = 'block'
+    document.getElementById('apartadoSecciones').style.display = 'none'
+}
+
+function verSecciones() {
+    document.getElementById('panelGeneral').style.display = 'none'
+    document.getElementById('apartadoUsuarios').style.display = 'none'
+    document.getElementById('apartadoAsignaturas').style.display = 'none'
+    document.getElementById('apartadoCarreras').style.display = 'none'
+    document.getElementById('apartadoPeriodos').style.display = 'none'
+    document.getElementById('apartadoSecciones').style.display = 'block'
 }

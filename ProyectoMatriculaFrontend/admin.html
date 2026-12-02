@@ -35,6 +35,15 @@
             <button type="button" class="btn btn-success" onclick="verAsignaturas()">
                 Asignaturas
             </button>
+            <button type="button" class="btn btn-info text-white" onclick="verCarreras()">
+                Carreras
+            </button>
+            <button type="button" class="btn btn-warning" onclick="verPeriodos()">
+                Periodos
+            </button>
+            <button type="button" class="btn btn-dark" onclick="verSecciones()">
+                Secciones
+            </button>
         </div>
 
         <!-- PANEL GENERAL (solo tarjetas) -->
@@ -154,73 +163,6 @@
             </div>
         </div>
 
-        <div class="card shadow-sm border-0 mt-4 mb-4">
-            <div class="card-header bg-white py-3">
-                <h2 class="h5 mb-0 fw-semibold">
-                    <i class="bi bi-mortarboard me-2 text-primary"></i>Agregar Carrera
-                </h2>
-            </div>
-            <div class="card-body">
-                <form id="formCarreraAdmin" class="row g-3" onsubmit="crearCarrera(); return false;">
-                    <div class="col-md-4">
-                        <label for="carreraCodigo" class="form-label fw-semibold">Código</label>
-                        <input type="text" id="crearCarreraCodigo" class="form-control" placeholder="Ej. IS" required>
-                    </div>
-                    <div class="col-md-8">
-                        <label for="carreraNombre" class="form-label fw-semibold">Nombre</label>
-                        <input type="text" id="carreraNombre" class="form-control" placeholder="Ej. Ingeniería en Sistemas" required>
-                    </div>
-                    <div class="col-md-6">
-                        <label for="carreraEstado" class="form-label fw-semibold">Estado</label>
-                        <select id="carreraEstado" class="form-select" required>
-                            <option value="activo">activo</option>
-                            <option value="inactivo">inactivo</option>
-                        </select>
-                    </div>
-                    <div class="col-md-6">
-                        <label for="carreraMaximoCreditos" class="form-label fw-semibold">Máximo de créditos</label>
-                        <input type="number" id="carreraMaximoCreditos" class="form-control" min="1" placeholder="Ej. 240" required>
-                    </div>
-                    <div class="col-12">
-                        <label for="carreraDescripcion" class="form-label fw-semibold">Descripción</label>
-                        <input type="text" id="carreraDescripcion" class="form-control" placeholder="Descripción opcional">
-                    </div>
-                    <div class="col-12 d-flex gap-2 pt-2">
-                        <button type="submit" class="btn btn-primary">
-                            <i class="bi bi-check-lg me-1"></i>Guardar Carrera
-                        </button>
-                        <button type="button" class="btn btn-outline-secondary" onclick="resetFormCarrera()">
-                            Cancelar
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </div>
-
-        <div class="card shadow-sm border-0 mb-4">
-            <div class="card-header bg-white py-3">
-                <h2 class="h5 mb-0 fw-semibold">
-                    <i class="bi bi-mortarboard me-2 text-primary"></i>Carreras Registradas
-                </h2>
-            </div>
-            <div class="card-body">
-                <div class="table-responsive">
-                    <table class="table table-striped table-hover align-middle mb-0">
-                        <thead class="table-light">
-                            <tr>
-                                <th>Código</th>
-                                <th>Nombre</th>
-                                <th>Creditos</th>
-                                <th>Estado</th>
-                                <th>Acciones</th>
-                            </tr>
-                        </thead>
-                        <tbody id="tablaCarrerasBody"></tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-
         <!-- APARTADO ASIGNATURAS -->
         <div id="apartadoAsignaturas" style="display: none;">
             <div class="card shadow-sm mb-4">
@@ -292,20 +234,287 @@
                 </div>
             </div>
         </div>
+
+        <!-- APARTADO CARRERAS -->
+        <div id="apartadoCarreras" style="display: none;">
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-white py-3">
+                    <h2 class="h5 mb-0 fw-semibold">
+                        <i class="bi bi-mortarboard me-2 text-primary"></i>Agregar Carrera
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <form id="formCarreraAdmin" class="row g-3" onsubmit="crearCarrera(); return false;">
+                        <div class="col-md-4">
+                            <label for="crearCarreraCodigo" class="form-label fw-semibold">Código</label>
+                            <input type="text" id="crearCarreraCodigo" class="form-control" placeholder="Ej. IS" required>
+                        </div>
+                        <div class="col-md-8">
+                            <label for="carreraNombre" class="form-label fw-semibold">Nombre</label>
+                            <input type="text" id="carreraNombre" class="form-control" placeholder="Ej. Ingeniería en Sistemas" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="carreraEstado" class="form-label fw-semibold">Estado</label>
+                            <select id="carreraEstado" class="form-select" required>
+                                <option value="activo">activo</option>
+                                <option value="inactivo">inactivo</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="carreraMaximoCreditos" class="form-label fw-semibold">Máximo de créditos</label>
+                            <input type="number" id="carreraMaximoCreditos" class="form-control" min="1" placeholder="Ej. 240" required>
+                        </div>
+                        <div class="col-12">
+                            <label for="carreraDescripcion" class="form-label fw-semibold">Descripción</label>
+                            <input type="text" id="carreraDescripcion" class="form-control" placeholder="Descripción opcional">
+                        </div>
+                        <div class="col-12 d-flex gap-2 pt-2">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-check-lg me-1"></i>Guardar Carrera
+                            </button>
+                            <button type="button" class="btn btn-outline-secondary" onclick="resetFormCarrera()">
+                                Cancelar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-white py-3">
+                    <h2 class="h5 mb-0 fw-semibold">
+                        <i class="bi bi-mortarboard me-2 text-primary"></i>Carreras Registradas
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Nombre</th>
+                                    <th>Creditos</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaCarrerasBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- APARTADO PERIODOS -->
+        <div id="apartadoPeriodos" style="display: none;">
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-white py-3">
+                    <h2 class="h5 mb-0 fw-semibold">
+                        <i class="bi bi-calendar-range me-2 text-warning"></i>Crear / Editar Periodo
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <form id="formPeriodoAdmin" class="row g-3" onsubmit="crearPeriodo(); return false;">
+                        <div class="col-md-6">
+                            <label for="periodoNombre" class="form-label fw-semibold">Nombre del periodo</label>
+                            <input type="text" id="periodoNombre" class="form-control" placeholder="Ej. 2026-1" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="periodoEstado" class="form-label fw-semibold">Estado</label>
+                            <select id="periodoEstado" class="form-select" required>
+                                <option value="abierto">abierto</option>
+                                <option value="cerrado">cerrado</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="periodoFechaInicio" class="form-label fw-semibold">Fecha de inicio</label>
+                            <input type="date" id="periodoFechaInicio" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="periodoFechaLimiteCancelacion" class="form-label fw-semibold">Fecha límite de cancelación</label>
+                            <input type="date" id="periodoFechaLimiteCancelacion" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="periodoInicioMatricula" class="form-label fw-semibold">Inicio de matrícula</label>
+                            <input type="date" id="periodoInicioMatricula" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="periodoFinMatricula" class="form-label fw-semibold">Fin de matrícula</label>
+                            <input type="date" id="periodoFinMatricula" class="form-control" required>
+                        </div>
+                        <div class="col-12 d-flex gap-2 pt-2">
+                            <button type="submit" class="btn btn-warning">
+                                <i class="bi bi-check-lg me-1"></i>Guardar Periodo
+                            </button>
+                            <button type="button" class="btn btn-outline-secondary" onclick="resetFormPeriodo()">
+                                Cancelar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-white py-3">
+                    <h2 class="h5 mb-0 fw-semibold">
+                        <i class="bi bi-calendar-check me-2 text-warning"></i>Periodos Registrados
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Inicio</th>
+                                    <th>Matrícula</th>
+                                    <th>Límite Cancelación</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaPeriodosBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- APARTADO SECCIONES -->
+        <div id="apartadoSecciones" style="display: none;">
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-white py-3">
+                    <h2 class="h5 mb-0 fw-semibold">
+                        <i class="bi bi-collection me-2 text-dark"></i>Crear / Editar Sección
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <form id="formSeccionAdmin" class="row g-3" onsubmit="crearSeccion(); return false;">
+                        <div class="col-md-4">
+                            <label for="secAsignaturaCodigo" class="form-label fw-semibold">Código de asignatura</label>
+                            <input type="text" id="secAsignaturaCodigo" class="form-control" placeholder="Ej. IS-560" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="secPeriodoNombre" class="form-label fw-semibold">Periodo</label>
+                            <input type="text" id="secPeriodoNombre" class="form-control" placeholder="Ej. 2026-1" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="secCodigoSeccion" class="form-label fw-semibold">Código de sección</label>
+                            <input type="text" id="secCodigoSeccion" class="form-control" placeholder="Ej. 0800" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="secNombreDocente" class="form-label fw-semibold">Nombre del docente</label>
+                            <input type="text" id="secNombreDocente" class="form-control" placeholder="Ej. Juan Pérez" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="secAula" class="form-label fw-semibold">Aula</label>
+                            <input type="text" id="secAula" class="form-control" placeholder="Ej. B2-104" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="secCupo" class="form-label fw-semibold">Cupo</label>
+                            <input type="number" id="secCupo" class="form-control" min="1" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="secMatriculados" class="form-label fw-semibold">Matriculados</label>
+                            <input type="number" id="secMatriculados" class="form-control" min="0" value="0">
+                        </div>
+                        <div class="col-md-4">
+                            <label for="secEstado" class="form-label fw-semibold">Estado</label>
+                            <select id="secEstado" class="form-select" required>
+                                <option value="activo">activo</option>
+                                <option value="inactivo">inactivo</option>
+                                <option value="cancelado">cancelado</option>
+                            </select>
+                        </div>
+                        <div class="col-md-7">
+                            <label class="form-label fw-semibold d-block">Días de clase</label>
+                            <div class="d-flex flex-wrap gap-3 pt-1">
+                                <div class="form-check">
+                                    <input class="form-check-input sec-dia-check" type="checkbox" value="Lunes" id="diaLunes">
+                                    <label class="form-check-label" for="diaLunes">Lunes</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input sec-dia-check" type="checkbox" value="Martes" id="diaMartes">
+                                    <label class="form-check-label" for="diaMartes">Martes</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input sec-dia-check" type="checkbox" value="Miércoles" id="diaMiercoles">
+                                    <label class="form-check-label" for="diaMiercoles">Miércoles</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input sec-dia-check" type="checkbox" value="Jueves" id="diaJueves">
+                                    <label class="form-check-label" for="diaJueves">Jueves</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input sec-dia-check" type="checkbox" value="Viernes" id="diaViernes">
+                                    <label class="form-check-label" for="diaViernes">Viernes</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input sec-dia-check" type="checkbox" value="Sábado" id="diaSabado">
+                                    <label class="form-check-label" for="diaSabado">Sábado</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-5">
+                            <label for="secHora" class="form-label fw-semibold">Hora de la clase (Ej. 08:00-10:00)</label>
+                            <input type="text" id="secHora" class="form-control" placeholder="08:00-10:00" required>
+                        </div>
+                        <div class="col-12 d-flex gap-2 pt-2">
+                            <button type="submit" class="btn btn-dark">
+                                <i class="bi bi-check-lg me-1"></i>Guardar Sección
+                            </button>
+                            <button type="button" class="btn btn-outline-secondary" onclick="resetFormSeccion()">
+                                Cancelar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-white py-3">
+                    <h2 class="h5 mb-0 fw-semibold">
+                        <i class="bi bi-list-ul me-2 text-dark"></i>Secciones Registradas
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Asignatura</th>
+                                    <th>Periodo</th>
+                                    <th>Sección</th>
+                                    <th>Docente</th>
+                                    <th>Horario</th>
+                                    <th>Aula</th>
+                                    <th>Cupo</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaSeccionesBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="app.js"></script>
     <script>
-        const sesion = obtenerSesion()
-        if (!sesion || sesion.rol !== 'admin') {
-            window.location.href = 'index.html'
-        } else {
-            document.getElementById('nombreAdmin').textContent = `${sesion.nombres} ${sesion.apellidos} (${sesion.rol})`
-            obtenerUsuarios()
-            obtenerAsignaturas()
-            obtenerCarreras()
-        }
-    </script>
+            const sesion = obtenerSesion()
+            if (!sesion || sesion.rol !== 'admin') {
+                window.location.href = 'index.html'
+            } else {
+                document.getElementById('nombreAdmin').textContent = `${sesion.nombres} ${sesion.apellidos} (${sesion.rol})`
+                obtenerUsuarios()
+                obtenerAsignaturas()
+                obtenerCarreras()
+                obtenerPeriodos()
+                obtenerSecciones()
+            }
+        </script>
 </body>
 </html>

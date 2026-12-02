@@ -58,7 +58,7 @@
           <div class="card border-0 shadow-sm rounded-4 h-100">
             <div class="card-body p-4">
               <small class="text-body-secondary d-block mb-1">Período académico</small>
-              <h2 class="h4 fw-bold mb-0"></h2>
+              <h2 class="h4 fw-bold mb-0" id="kpiPeriodo">-</h2>
             </div>
           </div>
         </div>
@@ -66,7 +66,7 @@
           <div class="card border-0 shadow-sm rounded-4 h-100">
             <div class="card-body p-4">
               <small class="text-body-secondary d-block mb-1">Estado de matrícula</small>
-              <h2 class="h4 fw-bold mb-0"></h2>
+              <h2 class="h4 fw-bold mb-0" id="kpiEstadoMatricula">-</h2>
             </div>
           </div>
         </div>
@@ -74,7 +74,7 @@
           <div class="card border-0 shadow-sm rounded-4 h-100">
             <div class="card-body p-4">
               <small class="text-body-secondary d-block mb-1">Créditos matriculados</small>
-              <h2 class="h4 fw-bold mb-0"></h2>
+              <h2 class="h4 fw-bold mb-0" id="kpiCreditos">0</h2>
             </div>
           </div>
         </div>
@@ -82,7 +82,7 @@
           <div class="card border-0 shadow-sm rounded-4 h-100">
             <div class="card-body p-4">
               <small class="text-body-secondary d-block mb-1">Clases matriculadas</small>
-              <h2 class="h4 fw-bold mb-0"></h2>
+              <h2 class="h4 fw-bold mb-0" id="kpiClases">0</h2>
             </div>
           </div>
         </div>
@@ -129,5 +129,25 @@
     </main>
 
     <script src="app.js"></script>
+    <script>
+      const sesionAlumno = validarSesionAlumno()
+
+      if (sesionAlumno) {
+        const titulo = document.getElementById('nombreAlumno')
+        const info = document.getElementById('infoAlumno')
+
+        if (titulo) {
+          const nombreCompleto = `${sesionAlumno.nombres || ''} ${sesionAlumno.apellidos || ''}`.trim()
+          titulo.textContent = nombreCompleto ? `Bienvenido, ${nombreCompleto}` : 'Bienvenido'
+        }
+
+        if (info) {
+          const partes = []
+          if (sesionAlumno.numeroCuenta) partes.push(`Cuenta: ${sesionAlumno.numeroCuenta}`)
+          if (sesionAlumno.carrera) partes.push(`Carrera: ${sesionAlumno.carrera}`)
+          info.textContent = partes.join(' • ')
+        }
+      }
+    </script>
   </body>
 </html>
