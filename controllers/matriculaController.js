@@ -1,6 +1,15 @@
 
 const matriculaService = require('../services/matriculaService');
 
+const MAX_CREDITOS = 25;
+
+const calcularTotalCreditos = (body = {}) => {
+    if (Array.isArray(body.asignaturas) && body.asignaturas.length > 0) {
+        return body.asignaturas.reduce((acc, item) => acc + (Number(item.creditos) || 0), 0);
+    }
+    return Number(body.totalCreditos) || 0;
+};
+
 const obtenerMatriculas = async (req, res) => {
     try {
         const matriculas = await matriculaService.obtenerMatriculas();
@@ -46,6 +55,14 @@ const obtenerMatriculaPorCodigo = async (req, res) => {
 
 const crearMatricula = async (req, res) => {
     try {
+        const totalCreditos = calcularTotalCreditos(req.body);
+        if (totalCreditos > MAX_CREDITOS) {
+            return res.status(400).json({
+                success: false,
+                message: `El total de creditos no puede exceder el maximo de ${MAX_CREDITOS}`
+            });
+        }
+
         const nuevaMatricula = await matriculaService.crearMatricula(req.body);
 
         res.status(201).json({
@@ -65,6 +82,15 @@ const crearMatricula = async (req, res) => {
 const actualizarMatricula = async (req, res) => {
     try {
         const { codigoMatricula } = req.params;
+        const totalCreditos = calcularTotalCreditos(req.body);
+
+        if (totalCreditos > MAX_CREDITOS) {
+            return res.status(400).json({
+                success: false,
+                message: `El total de creditos no puede exceder el maximo de ${MAX_CREDITOS}`
+            });
+        }
+
         const matriculaActualizada = await matriculaService.actualizarMatricula(
             codigoMatricula,
             req.body

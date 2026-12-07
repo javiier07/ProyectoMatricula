@@ -1,210 +1,427 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
 :root {
-    --bg-top: #e8eef8;
-    --bg-bottom: #f4f6fa;
-    --card-bg: #ffffff;
-    --ink: #0f172a;
-    --muted: #64748b;
-    --line: #dbe3ef;
-    --navy: #0f172a;
-    --blue: #2563eb;
-    --blue-dark: #1d4ed8;
-    --green: #16a34a;
-    --green-dark: #15803d;
+    --indigo-950: #1e1b4b;
+    --indigo-900: #312e81;
+    --indigo-600: #4f46e5;
+    --indigo-500: #6366f1;
+
+    --cyan-600: #0891b2;
+    --cyan-500: #06b6d4;
+    --cyan-400: #22d3ee;
+
+    --magenta-600: #db2777;
+    --magenta-500: #ec4899;
+
+    --emerald-600: #059669;
+    --emerald-500: #10b981;
+
+    --amber-600: #d97706;
+    --amber-500: #f59e0b;
+
+    --bg-page: #f3f5ff;
+    --surface: #ffffff;
+    --surface-tint: #f8f9ff;
+    --ink: #18182b;
+    --ink-muted: #5c5e7a;
+    --line: #dfe4f7;
+    --line-strong: #c7d0f0;
+
+    --shadow-sm: 0 6px 18px rgba(49, 46, 129, 0.06);
+    --shadow-md: 0 14px 32px -8px rgba(79, 70, 229, 0.14), 0 4px 12px -4px rgba(24, 24, 43, 0.06);
+    --shadow-lg: 0 24px 52px -12px rgba(30, 27, 75, 0.24);
 }
 
-body {
+/* Fondo general vibrante y luminoso */
+body,
+body.bg-body-tertiary {
     min-height: 100vh;
-    background: radial-gradient(circle at top right, rgba(37, 99, 235, 0.08), transparent 45%),
-                linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 320px) !important;
-    color: var(--ink);
-    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-page) !important;
+    background-image:
+        radial-gradient(circle at 12% 10%, rgba(6, 182, 212, 0.18), transparent 38%),
+        radial-gradient(circle at 88% 14%, rgba(236, 72, 153, 0.16), transparent 40%),
+        radial-gradient(circle at 50% 95%, rgba(99, 102, 241, 0.14), transparent 45%) !important;
+    color: var(--ink) !important;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 }
 
-/* Barra superior con presencia */
-.navbar {
-    background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #1d4ed8 100%) !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14) !important;
-    padding-top: 0.85rem;
-    padding-bottom: 0.85rem;
-}
-
-.navbar-brand {
-    font-weight: 700 !important;
+h1, h2, h3, .navbar-brand, .card-title {
+    font-family: 'Outfit', system-ui, sans-serif;
     letter-spacing: -0.02em;
+    color: var(--ink);
 }
 
-.navbar-brand i {
-    color: #60a5fa;
+/* Barra superior / Header en degradado eléctrico */
+header.bg-primary,
+header.bg-primary.bg-gradient,
+.navbar.navbar-dark.bg-primary {
+    background-color: var(--indigo-950) !important;
+    background-image: linear-gradient(110deg, #1e1b4b 0%, #4338ca 48%, #0891b2 100%) !important;
+    border-bottom: 3px solid var(--cyan-400) !important;
+    box-shadow: var(--shadow-md) !important;
 }
 
-/* Botones de apartados */
+.navbar-brand,
+header a.text-white.fw-bold {
+    font-family: 'Outfit', system-ui, sans-serif !important;
+    letter-spacing: -0.015em;
+}
+
+.navbar-brand i,
+header a.text-white.fw-bold i {
+    color: #67e8f9;
+}
+
+/* Pestañas de navegación */
+.nav-pills .nav-link {
+    border-radius: 999px !important;
+    padding: 0.42rem 0.92rem;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.88) !important;
+    transition: all 0.16s ease;
+}
+
+.nav-pills .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.16);
+    color: #ffffff !important;
+}
+
+.nav-pills .nav-link.active,
+.nav-pills .nav-link.active.bg-white {
+    background-color: var(--magenta-500) !important;
+    background-image: linear-gradient(135deg, #ec4899 0%, #db2777 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 18px rgba(219, 39, 119, 0.42);
+}
+
+/* Barra de apartados en admin.html */
 main > .d-flex.flex-wrap.gap-2.mb-4 {
-    background: rgba(255, 255, 255, 0.75);
-    backdrop-filter: blur(6px);
-    padding: 0.65rem 0.85rem;
-    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.9) !important;
+    backdrop-filter: blur(8px);
+    padding: 0.72rem 0.9rem;
+    border-radius: 18px;
     border: 1px solid var(--line);
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    box-shadow: var(--shadow-sm);
 }
 
 main > .d-flex.flex-wrap.gap-2.mb-4 .btn {
-    border-radius: 10px !important;
-    padding: 0.55rem 1.15rem;
-    font-weight: 600;
-    letter-spacing: 0.01em;
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    border-radius: 12px !important;
+    padding: 0.55rem 1.12rem;
+    font-weight: 700;
+    font-size: 0.88rem;
+    border: none !important;
+    color: #ffffff !important;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
 }
 
 main > .d-flex.flex-wrap.gap-2.mb-4 .btn:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.12);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(30, 27, 75, 0.18);
+    filter: brightness(1.06);
 }
 
-/* Tarjetas principales */
+main > .d-flex.flex-wrap.gap-2.mb-4 .btn-secondary {
+    background: linear-gradient(135deg, #312e81 0%, #1e1b4b 100%) !important;
+}
+
+main > .d-flex.flex-wrap.gap-2.mb-4 .btn-primary {
+    background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%) !important;
+}
+
+main > .d-flex.flex-wrap.gap-2.mb-4 .btn-success {
+    background: linear-gradient(135deg, #059669 0%, #10b981 100%) !important;
+}
+
+main > .d-flex.flex-wrap.gap-2.mb-4 .btn-info {
+    background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%) !important;
+}
+
+main > .d-flex.flex-wrap.gap-2.mb-4 .btn-warning {
+    background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%) !important;
+}
+
+main > .d-flex.flex-wrap.gap-2.mb-4 .btn-dark {
+    background: linear-gradient(135deg, #db2777 0%, #ec4899 100%) !important;
+}
+
+/* Tarjetas */
 .card {
-    background: var(--card-bg) !important;
+    background-color: var(--surface) !important;
     border: 1px solid var(--line) !important;
-    border-radius: 16px !important;
-    box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -6px rgba(15, 23, 42, 0.04) !important;
+    border-radius: 20px !important;
+    box-shadow: var(--shadow-md) !important;
     overflow: hidden;
 }
 
 .card-header {
-    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%) !important;
+    background: linear-gradient(180deg, #ffffff 0%, var(--surface-tint) 100%) !important;
     border-bottom: 1px solid var(--line) !important;
-    padding: 1rem 1.35rem !important;
-    border-left: 4px solid var(--blue);
-}
-
-#apartadoAsignaturas .card-header {
-    border-left-color: var(--green);
+    padding: 1.05rem 1.4rem !important;
 }
 
 .card-header h2,
 .card-header .h5 {
     font-weight: 700 !important;
     color: var(--ink);
-    letter-spacing: -0.015em;
 }
 
 .card-body {
-    padding: 1.35rem !important;
+    padding: 1.4rem !important;
 }
 
-/* Tarjetas KPI del Panel General */
-#panelGeneral .card {
-    position: relative;
-    transition: transform 0.18s ease, box-shadow 0.18s ease;
+/* Tarjeta especial del Login (index.html) */
+main .card .card-header.bg-primary,
+main .card .card-header.bg-primary.bg-gradient,
+main .card .card-header.bg-gradient {
+    background-color: #312e81 !important;
+    background-image:
+        radial-gradient(circle at 85% 20%, rgba(34, 211, 238, 0.35), transparent 52%),
+        radial-gradient(circle at 15% 85%, rgba(236, 72, 153, 0.35), transparent 55%),
+        linear-gradient(135deg, #1e1b4b 0%, #4338ca 55%, #0891b2 100%) !important;
+    border-bottom: 3px solid var(--magenta-500) !important;
+    padding-top: 2.1rem !important;
+    padding-bottom: 1.9rem !important;
 }
 
-#panelGeneral .card:hover {
+main .card .card-header .bg-white.bg-opacity-25 {
+    background-color: rgba(255, 255, 255, 0.14) !important;
+    border: 1.5px solid rgba(103, 232, 249, 0.65);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+
+main .card .card-header h1,
+main .card .card-header p {
+    color: #ffffff !important;
+}
+
+main .card .card-header i.bi-mortarboard-fill {
+    color: #67e8f9 !important;
+}
+
+main .card .card-body {
+    background: linear-gradient(180deg, #ffffff 0%, var(--surface-tint) 100%) !important;
+}
+
+/* KPIs */
+#panelGeneral .card,
+#resumenCards .card,
+section.row.g-3.mb-4 .card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#panelGeneral .card:hover,
+#resumenCards .card:hover,
+section.row.g-3.mb-4 .card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 16px 30px -8px rgba(15, 23, 42, 0.12) !important;
+    box-shadow: var(--shadow-lg) !important;
 }
 
-#panelGeneral .col-md-3:nth-child(1) .card {
-    border-bottom: 4px solid #2563eb !important;
+#panelGeneral .col-md-3:nth-child(1) .card,
+#resumenCards > div:nth-child(1) .card,
+section.row.g-3.mb-4 > div:nth-child(1) .card {
+    border-top: 4px solid var(--indigo-600) !important;
 }
 
-#panelGeneral .col-md-3:nth-child(2) .card {
-    border-bottom: 4px solid #0ea5e9 !important;
+#panelGeneral .col-md-3:nth-child(2) .card,
+#resumenCards > div:nth-child(2) .card,
+section.row.g-3.mb-4 > div:nth-child(2) .card {
+    border-top: 4px solid var(--cyan-500) !important;
 }
 
-#panelGeneral .col-md-3:nth-child(3) .card {
-    border-bottom: 4px solid #16a34a !important;
+#panelGeneral .col-md-3:nth-child(3) .card,
+#resumenCards > div:nth-child(3) .card,
+section.row.g-3.mb-4 > div:nth-child(3) .card {
+    border-top: 4px solid var(--magenta-500) !important;
 }
 
-#panelGeneral .col-md-3:nth-child(4) .card {
-    border-bottom: 4px solid #f59e0b !important;
+#panelGeneral .col-md-3:nth-child(4) .card,
+#resumenCards > div:nth-child(4) .card,
+section.row.g-3.mb-4 > div:nth-child(4) .card {
+    border-top: 4px solid var(--emerald-500) !important;
 }
 
-#panelGeneral .text-muted.small {
-    font-size: 0.75rem !important;
-    font-weight: 700;
+#panelGeneral .text-muted.small,
+#resumenCards small,
+section.row.g-3.mb-4 .text-muted.small {
+    font-size: 0.72rem !important;
+    font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--muted) !important;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted) !important;
 }
 
-#panelGeneral .fs-4.fw-bold {
-    font-size: 2rem !important;
+#panelGeneral .fs-4.fw-bold,
+#resumenCards h2.fw-bold,
+section.row.g-3.mb-4 .fs-3.fw-bold {
+    font-family: 'Outfit', system-ui, sans-serif !important;
+    font-size: 2.05rem !important;
     font-weight: 800 !important;
-    line-height: 1.15;
-    margin-top: 0.35rem;
-    color: var(--navy);
+    color: var(--indigo-950);
+    margin-top: 0.25rem;
 }
 
-/* Campos de formulario */
+/* Tarjetas de acceso rápido en Panel del Alumno */
+a.card.text-decoration-none {
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+a.card.text-decoration-none:hover {
+    transform: translateY(-4px);
+    border-color: var(--cyan-500) !important;
+    box-shadow: var(--shadow-lg) !important;
+}
+
+a.card.text-decoration-none .text-primary { color: var(--indigo-600) !important; }
+a.card.text-decoration-none .text-success { color: var(--emerald-600) !important; }
+a.card.text-decoration-none .text-info    { color: var(--cyan-600) !important; }
+a.card.text-decoration-none .text-warning { color: var(--magenta-600) !important; }
+
+/* Formularios */
 .form-label {
     font-size: 0.84rem;
-    font-weight: 600;
-    color: #334155;
+    font-weight: 700;
+    color: var(--ink);
     margin-bottom: 0.35rem;
 }
 
 .form-control,
 .form-select {
-    border-radius: 10px !important;
-    border: 1px solid #cbd5e1 !important;
-    padding: 0.55rem 0.8rem;
+    border-radius: 12px !important;
+    border: 1.5px solid var(--line-strong) !important;
+    background-color: var(--surface-tint) !important;
+    color: var(--ink) !important;
+    padding: 0.58rem 0.85rem;
     font-size: 0.92rem;
-    background-color: #f8fafc;
-    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
 }
 
 .form-control:focus,
 .form-select:focus {
-    background-color: #ffffff;
-    border-color: var(--blue) !important;
-    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14) !important;
+    background-color: #ffffff !important;
+    border-color: var(--indigo-600) !important;
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.16) !important;
 }
 
-/* Botones de acción */
+/* Botones */
+.btn {
+    border-radius: 11px !important;
+    font-weight: 700;
+    transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+}
+
 .btn-primary {
-    background: linear-gradient(180deg, var(--blue) 0%, var(--blue-dark) 100%) !important;
+    background-color: var(--indigo-600) !important;
+    background-image: linear-gradient(135deg, #4f46e5 0%, #0891b2 100%) !important;
     border: none !important;
-    border-radius: 10px !important;
-    font-weight: 600;
+    color: #ffffff !important;
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.28);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    filter: brightness(1.07);
+    transform: translateY(-1px);
+    box-shadow: 0 12px 24px rgba(79, 70, 229, 0.36);
+}
+
+.btn-outline-primary {
+    color: var(--magenta-600) !important;
+    border: 1.5px solid var(--magenta-500) !important;
+    background: transparent;
+}
+
+.btn-outline-primary:hover {
+    background-image: linear-gradient(135deg, #ec4899 0%, #db2777 100%) !important;
+    color: #ffffff !important;
+    border-color: transparent !important;
 }
 
 .btn-success {
-    background: linear-gradient(180deg, var(--green) 0%, var(--green-dark) 100%) !important;
+    background-image: linear-gradient(135deg, #059669 0%, #10b981 100%) !important;
     border: none !important;
-    border-radius: 10px !important;
-    font-weight: 600;
+    color: #ffffff !important;
+}
+
+.btn-warning {
+    background-image: linear-gradient(135deg, #d97706 0%, #f59e0b 100%) !important;
+    border: none !important;
+    color: #ffffff !important;
+}
+
+.btn-dark {
+    background-image: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%) !important;
+    border: none !important;
+    color: #ffffff !important;
 }
 
 .btn-sm {
-    border-radius: 8px !important;
-    font-weight: 600;
-    padding: 0.3rem 0.7rem;
+    border-radius: 9px !important;
+    padding: 0.32rem 0.72rem;
+    font-size: 0.8rem;
 }
 
-/* Tablas con más contraste y limpieza */
-.table thead th {
-    background: #f1f5f9 !important;
-    color: #334155 !important;
-    font-size: 0.74rem;
-    font-weight: 700;
+/* Tablas */
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-striped-bg: rgba(99, 102, 241, 0.04);
+    --bs-table-hover-bg: rgba(6, 182, 212, 0.09);
+    color: var(--ink) !important;
+}
+
+.table thead th,
+.table .table-light th {
+    background-color: #eef1ff !important;
+    color: var(--indigo-950) !important;
+    font-size: 0.73rem;
+    font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
-    padding: 0.8rem 0.9rem;
-    border-bottom: 2px solid #cbd5e1 !important;
+    letter-spacing: 0.07em;
+    padding: 0.85rem 0.95rem;
+    border-bottom: 2px solid var(--line-strong) !important;
 }
 
 .table tbody td {
-    padding: 0.8rem 0.9rem;
+    padding: 0.85rem 0.95rem;
     font-size: 0.9rem;
-    vertical-align: middle;
-    border-bottom: 1px solid #e2e8f0 !important;
+    border-bottom: 1px solid var(--line) !important;
 }
 
-.table-hover tbody tr {
-    transition: background-color 0.12s ease;
+.table tfoot th,
+.table tfoot.table-light th {
+    background-color: var(--surface-tint) !important;
+    color: var(--indigo-950) !important;
+    font-weight: 800;
+    border-top: 2px solid var(--line-strong) !important;
 }
 
-.table-hover tbody tr:hover > * {
-    background-color: #eff6ff !important;
+/* Modales */
+.modal-content {
+    background-color: var(--surface) !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 22px !important;
+    box-shadow: var(--shadow-lg) !important;
+}
+
+/* Impresión limpia de Forma 03 */
+@media print {
+    body,
+    body.bg-body-tertiary {
+        background: #ffffff !important;
+        background-image: none !important;
+        color: #000000 !important;
+    }
+
+    .card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 8px !important;
+    }
+
+    .table thead th,
+    .table .table-light th,
+    .table tfoot th {
+        background: #f8fafc !important;
+        color: #000000 !important;
+    }
 }
