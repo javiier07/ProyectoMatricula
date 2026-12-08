@@ -1,0 +1,105 @@
+[{
+  "_id": {
+    "$oid": "6b0931d8954f6a9488b9949c"
+  },
+  "nombres": "Edwar Javier",
+  "apellidos": "Valeriano Aviles",
+  "correo": "edwar.valeriano@unah.edu.hn",
+  "numeroCuenta": "20231003160",
+  "contraseñaHash": "$2b$12$C2JKaVQTWxYN7gBw3LX2m.DYHnhcz8P7RFJPKnZMHy8TtSO1SR82q",
+  "carreraCodigo": "IS",
+  "rol": "admin",
+  "asignaturasAprobadasCodigo": [],
+  "estado": "activo",
+  "createdAt": {
+    "$date": "2026-11-27T07:31:36.464Z"
+  },
+  "updatedAt": {
+    "$date": "2026-11-27T07:31:36.464Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6b0d08acebd484e61acc6506"
+  },
+  "nombres": "Steven",
+  "apellidos": "Alvarenga",
+  "correo": "steven@unah.hn",
+  "numeroCuenta": "20231003161",
+  "contraseñaHash": "$2b$12$oHJ8TqrIA6FF7AL/aYqK/.vSLTNNm36sBjop76Zi5bsWBSUrttHuy",
+  "carreraCodigo": "IS",
+  "rol": "alumno",
+  "asignaturasAprobadasCodigo": [],
+  "estado": "activo",
+  "createdAt": {
+    "$date": "2026-11-30T05:25:00.816Z"
+  },
+  "updatedAt": {
+    "$date": "2026-11-30T05:25:00.816Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6b0fb702f07ab999c91cb23c"
+  },
+  "nombres": "Marco",
+  "apellidos": "Rivera",
+  "correo": "marco@unah.edu.hn",
+  "numeroCuenta": "20231003164",
+  "contraseñaHash": "$2b$12$UonS3swSHIp2IEvzRTaPsOCR49.dXnz1Q4NzY6J2VgHhfrYquG1Ei",
+  "carreraCodigo": "IS",
+  "rol": "docente",
+  "asignaturasAprobadasCodigo": [],
+  "estado": "activo",
+  "createdAt": {
+    "$date": "2026-12-02T06:13:22.193Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-02T06:13:22.193Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6b110c8f20457d28eb0fccb2"
+  },
+  "nombres": "Cristiano",
+  "apellidos": "Ronaldo",
+  "correo": "ronaldo@unah.hn",
+  "numeroCuenta": "20231003162",
+  "contraseñaHash": "$2b$12$Wp1GXf0a2qOFhyW7xAB6nebXs.dncbThf5qjVU2ssKGfSbm75cuQS",
+  "carreraCodigo": "IA",
+  "rol": "alumno",
+  "asignaturasAprobadasCodigo": [],
+  "estado": "activo",
+  "createdAt": {
+    "$date": "2026-12-03T06:30:39.688Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-03T06:30:56.545Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6b11270c519d3b4bfad75e9b"
+  },
+  "nombres": "Jesus",
+  "apellidos": "Ramirez",
+  "correo": "jesus@unah.hn",
+  "numeroCuenta": "20231003163",
+  "contraseñaHash": "$2b$12$x6ptDoyhxMoEmnXTWx2EyefYPN3.fF2X1Th2nJ/a/zx1HvGJMHqt.",
+  "carreraCodigo": "IA",
+  "rol": "alumno",
+  "asignaturasAprobadasCodigo": [],
+  "estado": "activo",
+  "createdAt": {
+    "$date": "2026-12-03T08:23:40.747Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-03T08:23:40.747Z"
+  },
+  "__v": 0
+}]

@@ -1,0 +1,34 @@
+[{
+  "_id": {
+    "$oid": "6b092eb040976d2bbaa7769f"
+  },
+  "nombre": "Ingeniería en Sistemas Computacionales",
+  "codigo": "IS",
+  "maximoCreditos": 30,
+  "estado": "activo",
+  "createdAt": {
+    "$date": "2026-11-27T07:18:08.524Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-07T23:16:15.613Z"
+  },
+  "__v": 0,
+  "descripcion": "Carrera enfocada en desarrollo de software, bases de datos e infraestructura"
+},
+{
+  "_id": {
+    "$oid": "6b0fb0877d8bd0959b052feb"
+  },
+  "nombre": "Informatica Administrativa",
+  "codigo": "IA",
+  "descripcion": "carrera mas o menos",
+  "maximoCreditos": 54,
+  "estado": "activo",
+  "createdAt": {
+    "$date": "2026-12-02T05:45:43.349Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-02T05:45:43.349Z"
+  },
+  "__v": 0
+}]

@@ -1,0 +1,62 @@
+[{
+  "_id": {
+    "$oid": "6b09428938ce7b32fee51a5e"
+  },
+  "codigo": "IS-560",
+  "nombre": "diseño",
+  "creditos": 5,
+  "descripcion": "",
+  "prerrequisitosCodigos": [],
+  "carreraCodigo": "IS",
+  "estado": "activo",
+  "createdAt": {
+    "$date": "2026-11-27T08:42:49.960Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-07T23:15:26.135Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6b110e0e54fbdbb40713d9a2"
+  },
+  "codigo": "IS-460",
+  "nombre": "Poo",
+  "creditos": 10,
+  "descripcion": "buena clase",
+  "prerrequisitosCodigos": [
+    "IS-422"
+  ],
+  "carreraCodigo": "IS",
+  "estado": "activo",
+  "createdAt": {
+    "$date": "2026-12-03T06:37:02.446Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-03T09:11:20.761Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6b1129abda8a509d8267b17e"
+  },
+  "codigo": "IS-422",
+  "nombre": "Teoria de la computacion",
+  "creditos": 3,
+  "descripcion": "clase interesante",
+  "prerrequisitosCodigos": [
+    "IS-560",
+    "IS-460"
+  ],
+  "carreraCodigo": "IS",
+  "estado": "activo",
+  "createdAt": {
+    "$date": "2026-12-03T08:34:51.725Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-03T08:49:06.245Z"
+  },
+  "__v": 0
+}]

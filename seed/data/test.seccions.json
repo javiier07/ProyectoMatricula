@@ -1,0 +1,162 @@
+[{
+  "_id": {
+    "$oid": "6b0fba79ba03957a59c1bcee"
+  },
+  "asignaturaCodigo": "IS-460",
+  "periodoNombre": "2026-III",
+  "codigoSeccion": "1800",
+  "nombreDocente": "Marco Rivera",
+  "horario": [
+    {
+      "dia": "Lunes",
+      "horaInicio": "18:00",
+      "horaFin": "18:50",
+      "_id": {
+        "$oid": "6b1740395c6d2a77a786475a"
+      }
+    },
+    {
+      "dia": "Martes",
+      "horaInicio": "18:00",
+      "horaFin": "18:50",
+      "_id": {
+        "$oid": "6b1740395c6d2a77a786475b"
+      }
+    },
+    {
+      "dia": "Miércoles",
+      "horaInicio": "18:00",
+      "horaFin": "18:50",
+      "_id": {
+        "$oid": "6b1740395c6d2a77a786475c"
+      }
+    },
+    {
+      "dia": "Jueves",
+      "horaInicio": "18:00",
+      "horaFin": "18:50",
+      "_id": {
+        "$oid": "6b1740395c6d2a77a786475d"
+      }
+    }
+  ],
+  "aula": "b2-306",
+  "cupo": 22,
+  "cantidadMatriculados": 2,
+  "estado": "activo",
+  "createdAt": {
+    "$date": "2026-12-02T06:28:09.679Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-07T23:24:41.764Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6b112a29da8a509d8267b17f"
+  },
+  "asignaturaCodigo": "IS-560",
+  "periodoNombre": "2026-III",
+  "codigoSeccion": "1500",
+  "nombreDocente": "Marco Rivera",
+  "horario": [
+    {
+      "dia": "Lunes",
+      "horaInicio": "15:00",
+      "horaFin": "16:00",
+      "_id": {
+        "$oid": "6b112a29da8a509d8267b180"
+      }
+    },
+    {
+      "dia": "Martes",
+      "horaInicio": "15:00",
+      "horaFin": "16:00",
+      "_id": {
+        "$oid": "6b112a29da8a509d8267b181"
+      }
+    },
+    {
+      "dia": "Miércoles",
+      "horaInicio": "15:00",
+      "horaFin": "16:00",
+      "_id": {
+        "$oid": "6b112a29da8a509d8267b182"
+      }
+    },
+    {
+      "dia": "Jueves",
+      "horaInicio": "15:00",
+      "horaFin": "16:00",
+      "_id": {
+        "$oid": "6b112a29da8a509d8267b183"
+      }
+    },
+    {
+      "dia": "Viernes",
+      "horaInicio": "15:00",
+      "horaFin": "16:00",
+      "_id": {
+        "$oid": "6b112a29da8a509d8267b184"
+      }
+    }
+  ],
+  "aula": "b2-303",
+  "cupo": 40,
+  "cantidadMatriculados": 2,
+  "estado": "activo",
+  "createdAt": {
+    "$date": "2026-12-03T08:36:57.639Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-03T09:21:46.549Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6b112e60b689f6f92cb57499"
+  },
+  "asignaturaCodigo": "IS-422",
+  "periodoNombre": "2026-III",
+  "codigoSeccion": "1200",
+  "nombreDocente": "Marco Rivera",
+  "horario": [
+    {
+      "dia": "Lunes",
+      "horaInicio": "12:00",
+      "horaFin": "13:00",
+      "_id": {
+        "$oid": "6b112e60b689f6f92cb5749a"
+      }
+    },
+    {
+      "dia": "Martes",
+      "horaInicio": "12:00",
+      "horaFin": "13:00",
+      "_id": {
+        "$oid": "6b112e60b689f6f92cb5749b"
+      }
+    },
+    {
+      "dia": "Miércoles",
+      "horaInicio": "12:00",
+      "horaFin": "13:00",
+      "_id": {
+        "$oid": "6b112e60b689f6f92cb5749c"
+      }
+    }
+  ],
+  "aula": "b2-204",
+  "cupo": 20,
+  "cantidadMatriculados": 0,
+  "estado": "activo",
+  "createdAt": {
+    "$date": "2026-12-03T08:54:56.734Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-03T09:21:34.428Z"
+  },
+  "__v": 0
+}]

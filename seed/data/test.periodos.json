@@ -1,0 +1,26 @@
+[{
+  "_id": {
+    "$oid": "6b0fb3bb91ef93ee5fbb1066"
+  },
+  "nombre": "2026-III",
+  "fechaInicio": {
+    "$date": "2026-10-02T00:00:00.000Z"
+  },
+  "inicioMatricula": {
+    "$date": "2026-10-03T00:00:00.000Z"
+  },
+  "finMatricula": {
+    "$date": "2026-11-10T00:00:00.000Z"
+  },
+  "fechaLimiteCancelacion": {
+    "$date": "2026-11-16T00:00:00.000Z"
+  },
+  "estado": "abierto",
+  "createdAt": {
+    "$date": "2026-12-02T05:59:23.610Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-07T23:19:32.166Z"
+  },
+  "__v": 0
+}]

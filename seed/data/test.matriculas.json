@@ -1,0 +1,68 @@
+[{
+  "_id": {
+    "$oid": "6b112939da8a509d8267b161"
+  },
+  "codigoMatricula": "MAT-2026-III-20231003163",
+  "numeroCuenta": "20231003163",
+  "periodoNombre": "2026-III",
+  "estado": "confirmada",
+  "totalCreditos": 10,
+  "asignaturas": [
+    {
+      "asignaturaCodigo": "IS-460",
+      "codigoSeccion": "1800",
+      "creditos": 5,
+      "estado": "activa"
+    },
+    {
+      "asignaturaCodigo": "IS-560",
+      "codigoSeccion": "1500",
+      "creditos": 5,
+      "estado": "activa"
+    }
+  ],
+  "fechaMatricula": {
+    "$date": "2026-12-03T08:32:57.492Z"
+  },
+  "createdAt": {
+    "$date": "2026-12-03T08:32:57.493Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-03T08:50:37.132Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6b1741565c6d2a77a786478b"
+  },
+  "codigoMatricula": "MAT-2026-III-20231003161",
+  "numeroCuenta": "20231003161",
+  "periodoNombre": "2026-III",
+  "estado": "confirmada",
+  "fechaMatricula": {
+    "$date": "2026-12-03T08:32:57.492Z"
+  },
+  "totalCreditos": 10,
+  "asignaturas": [
+    {
+      "asignaturaCodigo": "IS-460",
+      "codigoSeccion": "1800",
+      "creditos": 5,
+      "estado": "activa"
+    },
+    {
+      "asignaturaCodigo": "IS-560",
+      "codigoSeccion": "1500",
+      "creditos": 5,
+      "estado": "activa"
+    }
+  ],
+  "createdAt": {
+    "$date": "2026-12-07T23:29:26.712Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-07T23:29:26.712Z"
+  },
+  "__v": 0
+}]
